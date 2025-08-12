@@ -1,0 +1,129 @@
+﻿2. Code Explanation
+Let’s walk through the C program step by step.
+
+Include Headers
+c
+Copy
+Edit
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+stdio.h → for printf and getchar.
+
+stdlib.h → for rand() and srand().
+
+time.h → to seed the random number generator with the current time.
+
+Roll the Die
+c
+Copy
+Edit
+int rollDie() { return rand() % 6 + 1; }
+Uses rand() to generate a number between 0 and 5, then adds 1.
+
+Returns a random integer between 1 and 6.
+
+Global Player Positions
+c
+Copy
+Edit
+int player1 = 0, player2 = 0;
+These track each player’s current position on the board.
+
+Print the Board
+c
+Copy
+Edit
+void printBoard()
+This prints the board in a zigzag pattern (as in real Snakes & Ladders):
+
+Creates an array board[101] where each index matches its square number.
+
+Uses variables alt, iterLR, and iterRL to alternate between left-to-right and right-to-left printing for each row.
+
+If the square matches player1 or player2, it prints #P1 or #P2 instead of the number.
+
+This is purely visual — the board isn’t used for calculations.
+
+Move Player
+c
+Copy
+Edit
+int movePlayer(int currentPlayer, int roll)
+Calculates the new position after rolling the die.
+
+Creates a snakesAndLadders[101] array where:
+
+Positive numbers = ladders (move forward).
+
+Negative numbers = snakes (move backward).
+
+Example:
+
+c
+Copy
+Edit
+snakesAndLadders[6] = 40; // ladder from 6 to 46
+snakesAndLadders[23] = -10; // snake from 23 to 13
+Updates the player’s position:
+newSquare = newPosition + snakesAndLadders[newPosition]
+
+If newSquare > 100, player stays put (must land exactly on 100).
+
+Returns the updated position.
+
+Main Function
+c
+Copy
+Edit
+int main()
+Seeds the random number generator with current time:
+
+c
+Copy
+Edit
+srand(time(0));
+Sets currentPlayer to 1 and won flag to 0.
+
+Loops until won == 1:
+
+Ask the current player to press Enter (getchar()).
+
+Roll the die using rollDie().
+
+Move the player with movePlayer().
+
+Print the player’s new position.
+
+Call printBoard() to display the game state.
+
+Check for victory (playerX == 100 → print winner, set won = 1).
+
+Switch to the other player:
+
+c
+Copy
+Edit
+currentPlayer = (currentPlayer == 1) ? 2 : 1;
+Example Gameplay Flow
+Start: P1=0, P2=0
+
+Player 1 rolls 6 → lands on square 6 → ladder to 46.
+
+Player 2 rolls 4 → lands on square 4 (no snake/ladder).
+
+Player 1 rolls 3 → moves from 46 to 49.
+
+Game continues until someone exactly lands on square 100.
+
+✅ Summary:
+This C program simulates a 2-player Snake and Ladder game in the console.
+It:
+
+Randomly rolls a die.
+
+Moves players and applies snakes/ladders.
+
+Prints the board after every turn.
+
+Detects when a player reaches 100 and ends the game.
